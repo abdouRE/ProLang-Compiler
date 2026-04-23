@@ -49,8 +49,8 @@ cst_float_s  \([+-]?{chiffre}+\.{chiffre}+\)
 "to"              { col += yyleng; return KW_TO; }
 "endfor"|"endFor" { col += yyleng; return KW_ENDFOR; }
 
-"input"|"in"      { col += yyleng; return KW_INPUT; }
-"output"|"out"    { col += yyleng; return KW_OUTPUT; }
+"input"           { col += yyleng; return KW_INPUT; }
+"output"          { col += yyleng; return KW_OUTPUT; }
 
 "<-"              { col += yyleng; return OP_ASSIGN; }
 "=="              { col += yyleng; return OP_EQ; }

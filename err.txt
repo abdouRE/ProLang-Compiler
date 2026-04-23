@@ -9,15 +9,51 @@ const b : integer = 2;
 Run:
 {
 
+output("a = ", a);
+input(a);
+
+
 if (a < 10) then: {
+    if (a < 10) then: {
+        a <- a + 10;
+    } endif;
     a <- a + 10;
+
+    if (a > 0) then: {
+        a <- a + 10;
+    } else { 
+        a <- a + 10; 
+    } endIf;
+
+
 } endif;
 
 
 if (a > 0) then: {
+
+    if (a < 10) then: {
+        a <- a + 10;
+    } endif;
+    a <- a + 10;
+
+    if (a > 0) then: {
+        a <- a + 10;
+    } else { 
+        a <- a + 10; 
+    } endIf;
     a <- a + 10;
 } else { 
     a <- a + 10; 
+    if (a < 10) then: {
+        a <- a + 10;
+    } endif;
+    a <- a + 10;
+
+    if (a > 0) then: {
+        a <- a + 10;
+    } else { 
+        a <- a + 10; 
+    } endIf;
 } endIf;
 
 
@@ -25,12 +61,10 @@ if (a > 0) then: {
 Important :
 − Une condition est une expression qui renvoie ‘1’ ou ‘0’. Elle peut prendre la forme
 d’une expression logique ou de comparaison.
-− On peut avoir des boucles imbriquées.
-- FIX syntax error 
 
-input / output idf ? YES
-= not allowed inside run only fleche? YES
 
+input / output idf ? YES fixed
+= not allowed inside run only fleche? YES fixed
 ts not divided ? that is fine 
 
 *//
