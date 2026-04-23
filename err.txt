@@ -12,6 +12,14 @@ Run:
 output("a = ", a);
 input(a);
 
+if ( (NON(a == 1)) OR (a == 5) ) then: {
+    output("Condition is true", a);
+} endIf;
+
+if ( (a + b) > (a - 5) ) then: {
+    output("Condition is true", a);
+} endIf;
+
 
 if (a < 10) then: {
     if (a < 10) then: {

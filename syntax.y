@@ -37,7 +37,7 @@ int temp_var_count = 0;
 %token <fVal> CST_INT CST_FLOAT
 
 %type <strVal> type
-%type <expr> expression condition cst_val
+%type <expr> expression cst_val
 %type <quad_idx> m_marker if_header
 
 /* Associativity and Precedence as per the PDF table (ascending priority) */
@@ -181,7 +181,7 @@ assignment:
     ;
 
 if_header:
-    KW_IF '(' condition ')' KW_THEN '{' m_marker {
+    KW_IF '(' expression ')' KW_THEN '{' m_marker {
         if (strcmp($3.type, "bool") != 0) {
             { error_count++; printf("Erreur Semantique, ligne %d, colonne %d, La condition du if doit etre logique\n", line, col); }
         }
@@ -206,7 +206,7 @@ conditional:
     ;
 
 loop_while:
-    KW_LOOP KW_WHILE m_marker '(' condition ')' '{' m_marker {
+    KW_LOOP KW_WHILE m_marker '(' expression ')' '{' m_marker {
         if (strcmp($5.type, "bool") != 0) {
             { error_count++; printf("Erreur Semantique, ligne %d, colonne %d, La condition du while doit etre logique\n", line, col); }
         }
@@ -257,48 +257,7 @@ io_inst:
     }
     ;
 
-condition:
-    expression OP_EQ expression {
-        char* t = newTemp(); addQuad("==", $1.res, $3.res, t);
-        strcpy($$.res, t); strcpy($$.type, "bool");
-    }
 
-    | expression OP_NEQ expression {
-        char* t = newTemp(); addQuad("!=", $1.res, $3.res, t);
-        strcpy($$.res, t); strcpy($$.type, "bool");
-    }
-    | expression OP_LT expression {
-        char* t = newTemp(); addQuad("<", $1.res, $3.res, t);
-        strcpy($$.res, t); strcpy($$.type, "bool");
-    }
-    | expression OP_GT expression {
-        char* t = newTemp(); addQuad(">", $1.res, $3.res, t);
-        strcpy($$.res, t); strcpy($$.type, "bool");
-    }
-    | expression OP_LE expression {
-        char* t = newTemp(); addQuad("<=", $1.res, $3.res, t);
-        strcpy($$.res, t); strcpy($$.type, "bool");
-    }
-    | expression OP_GE expression {
-        char* t = newTemp(); addQuad(">=", $1.res, $3.res, t);
-        strcpy($$.res, t); strcpy($$.type, "bool");
-    }
-    | condition OP_AND condition {
-        char* t = newTemp(); addQuad("AND", $1.res, $3.res, t);
-        strcpy($$.res, t); strcpy($$.type, "bool");
-    }
-    | condition OP_OR condition {
-        char* t = newTemp(); addQuad("OR", $1.res, $3.res, t);
-        strcpy($$.res, t); strcpy($$.type, "bool");
-    }
-    | OP_NOT '(' condition ')' {
-        char* t = newTemp(); addQuad("NOT", $3.res, "", t);
-        strcpy($$.res, t); strcpy($$.type, "bool");
-    }
-    | expression {
-        strcpy($$.res, $1.res); strcpy($$.type, $1.type);
-    }
-    ;
 
 expression:
     expression '+' expression {
@@ -320,6 +279,42 @@ expression:
         }
         char* t = newTemp(); addQuad("/", $1.res, $3.res, t);
         strcpy($$.res, t); strcpy($$.type, $1.type);
+    }
+    | expression OP_EQ expression {
+        char* t = newTemp(); addQuad("==", $1.res, $3.res, t);
+        strcpy($$.res, t); strcpy($$.type, "bool");
+    }
+    | expression OP_NEQ expression {
+        char* t = newTemp(); addQuad("!=", $1.res, $3.res, t);
+        strcpy($$.res, t); strcpy($$.type, "bool");
+    }
+    | expression OP_LT expression {
+        char* t = newTemp(); addQuad("<", $1.res, $3.res, t);
+        strcpy($$.res, t); strcpy($$.type, "bool");
+    }
+    | expression OP_GT expression {
+        char* t = newTemp(); addQuad(">", $1.res, $3.res, t);
+        strcpy($$.res, t); strcpy($$.type, "bool");
+    }
+    | expression OP_LE expression {
+        char* t = newTemp(); addQuad("<=", $1.res, $3.res, t);
+        strcpy($$.res, t); strcpy($$.type, "bool");
+    }
+    | expression OP_GE expression {
+        char* t = newTemp(); addQuad(">=", $1.res, $3.res, t);
+        strcpy($$.res, t); strcpy($$.type, "bool");
+    }
+    | expression OP_AND expression {
+        char* t = newTemp(); addQuad("AND", $1.res, $3.res, t);
+        strcpy($$.res, t); strcpy($$.type, "bool");
+    }
+    | expression OP_OR expression {
+        char* t = newTemp(); addQuad("OR", $1.res, $3.res, t);
+        strcpy($$.res, t); strcpy($$.type, "bool");
+    }
+    | OP_NOT '(' expression ')' {
+        char* t = newTemp(); addQuad("NOT", $3.res, "", t);
+        strcpy($$.res, t); strcpy($$.type, "bool");
     }
     | '(' expression ')' {
         strcpy($$.res, $2.res); strcpy($$.type, $2.type);
