@@ -9,4 +9,4 @@ flex lex.l
 # Compiles everything into an executable named `compiler`
 gcc main.c lex.yy.c syntax.tab.c symtab.c quad.c -o compiler
 
-./compiler err.txt
+./compiler error.txt
