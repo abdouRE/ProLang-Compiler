@@ -8,24 +8,25 @@ const b : integer = 2;
 
 Run:
 {
-a <- a + 10;
+
+if (a < 10) then: {
+    a <- a + 10;
+} endif;
+
+
+if (a > 0) then: {
+    a <- a + 10;
+} else { 
+    a <- a + 10; 
+} endIf;
+
 
 //* 
-if ((a > 0) AND (a > 0)) then:
-{
-a <- a + 10;
-} else{ a <- a + 10; ;
-} endIf ;
-}
-
-
 Important :
 − Une condition est une expression qui renvoie ‘1’ ou ‘0’. Elle peut prendre la forme
 d’une expression logique ou de comparaison.
 − On peut avoir des boucles imbriquées.
-− Toute instruction doit se terminer par un point-virgule.
-
-ask if we should implement if w7dha sans else --- NO U SHIOULD DO IF ALONE 
+- FIX syntax error 
 
 input / output idf ? YES
 = not allowed inside run only fleche? YES

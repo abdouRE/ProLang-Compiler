@@ -38,7 +38,7 @@ int temp_var_count = 0;
 
 %type <strVal> type
 %type <expr> expression condition cst_val
-%type <quad_idx> m_marker
+%type <quad_idx> m_marker if_header
 
 /* Associativity and Precedence as per the PDF table (ascending priority) */
 %left OP_AND
@@ -180,19 +180,28 @@ assignment:
     }
     ;
 
-conditional:
+if_header:
     KW_IF '(' condition ')' KW_THEN '{' m_marker {
         if (strcmp($3.type, "bool") != 0) {
             { error_count++; printf("Erreur Semantique, ligne %d, colonne %d, La condition du if doit etre logique\n", line, col); }
         }
         addQuad("BZ", $3.res, "", "vide");
-    } instructions '}' KW_ELSE '{' m_marker {
+        $$ = $7;
+    }
+    ;
+
+conditional:
+    if_header instructions '}' KW_ELSE '{' m_marker {
         addQuad("BR", "", "", "vide");
         char buf[10]; sprintf(buf, "%d", qc);
-        updateQuad($7, 3, buf);
+        updateQuad($1, 3, buf);
     } instructions '}' KW_ENDIF ';' {
         char buf[10]; sprintf(buf, "%d", qc);
-        updateQuad($13, 3, buf);
+        updateQuad($6, 3, buf);
+    }
+    | if_header instructions '}' KW_ENDIF ';' {
+        char buf[10]; sprintf(buf, "%d", qc);
+        updateQuad($1, 3, buf);
     }
     ;
 
