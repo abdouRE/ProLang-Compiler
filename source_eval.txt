@@ -1,0 +1,92 @@
+BeginProject M1_iv_2526;
+
+Setup:
+//*
+    DECLARATIONS 
+
+*//
+
+%% variables simples
+define x | y | z : integer;
+define i | j | k : integer;
+define a | b : float;
+
+%% avec initialisation
+define somme : integer = 0;
+define moyenne : float = 0.0;
+
+%% tableaux
+define TabInt : [integer; 50];
+define TabFloat : [float; 30];
+
+%% constantes
+const Pi : float = 3.14159;
+const Max : integer = 100;
+
+Run:
+{
+    //*
+    Instructions 
+    *// 
+    %%  AFFECTATIONS 
+    x <-- 10;
+    y <-- 5;
+    z <-- 2;
+
+    a <-- 2.5;
+    b <-- (a + Pi) * 2.0;
+
+    TabInt[0] <-- x + y * z;
+    TabFloat[1] <-- (b + 3.5) / 2.0;
+ 
+
+    if ((x > y AND (z < x + y)) OR NON(y == 0)) then:
+    {
+        somme <-- x + y + z;
+
+        for i in 0 to 10
+        {
+            TabInt[i] <-- TabInt[i] + i;
+            
+            if ((i < 5) AND (TabInt[i] > 10)) then:
+            {
+                TabFloat[i] <-- TabInt[i] * 1.5;
+            } else {
+                TabFloat[i] <-- TabInt[i] / 2.0;
+            } endIf;
+        } endfor;
+
+    } else {
+        somme <-- 0;
+    } endIf;
+
+    loop while ((x <= Max) AND ((y != 0) OR (z < 10)))
+    {
+        x <-- x + 1;
+
+        %% boucle imbriquée
+        loop while (NON(x == y))
+        {
+            y <-- y + 1;
+
+            TabInt[x + 1] <-- (TabInt[0] + TabInt[1]) * (x - y);
+
+        } endloop;
+
+    } endloop;
+
+    for j in 1 to 20
+    {
+        TabFloat[j] <-- (TabFloat[j-1] + TabFloat[j]) / 2.0;
+        moyenne <-- moyenne + TabFloat[j];
+    } endfor;
+
+    moyenne <-- moyenne / 20.0;
+
+    input(x);
+    output("Valeur finale de x: ", x);
+    output("Somme: ", somme);
+    output("Moyenne: ", moyenne);
+
+}
+EndProject;

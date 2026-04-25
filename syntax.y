@@ -262,15 +262,21 @@ io_inst:
 expression:
     expression '+' expression {
         char* t = newTemp(); addQuad("+", $1.res, $3.res, t);
-        strcpy($$.res, t); strcpy($$.type, $1.type); 
+        strcpy($$.res, t);
+        if (strcmp($1.type, "float") == 0 || strcmp($3.type, "float") == 0) strcpy($$.type, "float");
+        else strcpy($$.type, "integer");
     }
     | expression '-' expression {
         char* t = newTemp(); addQuad("-", $1.res, $3.res, t);
-        strcpy($$.res, t); strcpy($$.type, $1.type);
+        strcpy($$.res, t);
+        if (strcmp($1.type, "float") == 0 || strcmp($3.type, "float") == 0) strcpy($$.type, "float");
+        else strcpy($$.type, "integer");
     }
     | expression '*' expression {
         char* t = newTemp(); addQuad("*", $1.res, $3.res, t);
-        strcpy($$.res, t); strcpy($$.type, $1.type);
+        strcpy($$.res, t);
+        if (strcmp($1.type, "float") == 0 || strcmp($3.type, "float") == 0) strcpy($$.type, "float");
+        else strcpy($$.type, "integer");
     }
     | expression '/' expression {
         SymNode* divNode = lookupHash($3.res);
@@ -278,7 +284,9 @@ expression:
             { error_count++; printf("Erreur Semantique, ligne %d, colonne %d, Division par zero\n", line, col); }
         }
         char* t = newTemp(); addQuad("/", $1.res, $3.res, t);
-        strcpy($$.res, t); strcpy($$.type, $1.type);
+        strcpy($$.res, t);
+        if (strcmp($1.type, "float") == 0 || strcmp($3.type, "float") == 0) strcpy($$.type, "float");
+        else strcpy($$.type, "integer");
     }
     | expression OP_EQ expression {
         char* t = newTemp(); addQuad("==", $1.res, $3.res, t);

@@ -23,14 +23,14 @@ if ( (a + b) > (a - 5) ) then: {
 
 if (a < 10) then: {
     if (a < 10) then: {
-        a <- a + 10;
+        a <-- a + 10;
     } endif;
-    a <- a + 10;
+    a <-- a + 10;
 
     if (a > 0) then: {
-        a <- a + 10;
+        a <-- a + 10;
     } else { 
-        a <- a + 10; 
+        a <-- a + 10; 
     } endIf;
 
 
@@ -40,27 +40,27 @@ if (a < 10) then: {
 if (a > 0) then: {
 
     if (a < 10) then: {
-        a <- a + 10;
+        a <-- a + 10;
     } endif;
-    a <- a + 10;
+    a <-- a + 10;
 
     if (a > 0) then: {
-        a <- a + 10;
+        a <-- a + 10;
     } else { 
-        a <- a + 10; 
+        a <-- a + 10; 
     } endIf;
-    a <- a + 10;
+    a <-- a + 10;
 } else { 
-    a <- a + 10; 
+    a <-- a + 10; 
     if (a < 10) then: {
-        a <- a + 10;
+        a <-- a + 10;
     } endif;
-    a <- a + 10;
+    a <-- a + 10;
 
     if (a > 0) then: {
-        a <- a + 10;
+        a <-- a + 10;
     } else { 
-        a <- a + 10; 
+        a <-- a + 10; 
     } endIf;
 } endIf;
 

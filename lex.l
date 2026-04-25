@@ -52,7 +52,7 @@ cst_float_s  \([+-]?{chiffre}+\.{chiffre}+\)
 "input"           { col += yyleng; return KW_INPUT; }
 "output"          { col += yyleng; return KW_OUTPUT; }
 
-"<-"              { col += yyleng; return OP_ASSIGN; }
+"<--"             { col += yyleng; return OP_ASSIGN; }
 "=="              { col += yyleng; return OP_EQ; }
 "!="              { col += yyleng; return OP_NEQ; }
 "<="              { col += yyleng; return OP_LE; }
@@ -111,11 +111,12 @@ cst_float_s  \([+-]?{chiffre}+\.{chiffre}+\)
 "//*"             { BEGIN(COMMENT); col += 3; }
 <COMMENT>"*//"    { BEGIN(INITIAL); col += 3; }
 <COMMENT>\n       { line++; col = 1; }
+<COMMENT>\r       { /* ignore */ }
 <COMMENT>.        { col += yyleng; }
 
 "%%".* { /* Single line comment */ }
 
-[ \t]             { col += yyleng; }
+[ \t\r]           { col += yyleng; }
 \n                { line++; col = 1; }
 .                 { { error_count++; printf("Erreur Lexicale, ligne %d, colonne %d, %s non reconnu\n", line, col, yytext); } col += yyleng; }
 

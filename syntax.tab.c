@@ -580,8 +580,8 @@ static const yytype_int16 yyrline[] =
      109,   110,   114,   115,   119,   120,   124,   125,   129,   130,
      131,   132,   133,   134,   135,   139,   143,   157,   184,   194,
      194,   202,   209,   209,   223,   234,   223,   250,   254,   263,
-     267,   271,   275,   283,   287,   291,   295,   299,   303,   307,
-     311,   315,   319,   322,   332,   356,   359
+     269,   275,   281,   291,   295,   299,   303,   307,   311,   315,
+     319,   323,   327,   330,   340,   364,   367
 };
 #endif
 
@@ -1830,133 +1830,141 @@ yyreduce:
 #line 263 "syntax.y"
                               {
         char* t = newTemp(); addQuad("+", (yyvsp[-2].expr).res, (yyvsp[0].expr).res, t);
-        strcpy((yyval.expr).res, t); strcpy((yyval.expr).type, (yyvsp[-2].expr).type); 
+        strcpy((yyval.expr).res, t);
+        if (strcmp((yyvsp[-2].expr).type, "float") == 0 || strcmp((yyvsp[0].expr).type, "float") == 0) strcpy((yyval.expr).type, "float");
+        else strcpy((yyval.expr).type, "integer");
     }
-#line 1836 "syntax.tab.c"
+#line 1838 "syntax.tab.c"
     break;
 
   case 40: /* expression: expression '-' expression  */
-#line 267 "syntax.y"
+#line 269 "syntax.y"
                                 {
         char* t = newTemp(); addQuad("-", (yyvsp[-2].expr).res, (yyvsp[0].expr).res, t);
-        strcpy((yyval.expr).res, t); strcpy((yyval.expr).type, (yyvsp[-2].expr).type);
+        strcpy((yyval.expr).res, t);
+        if (strcmp((yyvsp[-2].expr).type, "float") == 0 || strcmp((yyvsp[0].expr).type, "float") == 0) strcpy((yyval.expr).type, "float");
+        else strcpy((yyval.expr).type, "integer");
     }
-#line 1845 "syntax.tab.c"
+#line 1849 "syntax.tab.c"
     break;
 
   case 41: /* expression: expression '*' expression  */
-#line 271 "syntax.y"
+#line 275 "syntax.y"
                                 {
         char* t = newTemp(); addQuad("*", (yyvsp[-2].expr).res, (yyvsp[0].expr).res, t);
-        strcpy((yyval.expr).res, t); strcpy((yyval.expr).type, (yyvsp[-2].expr).type);
+        strcpy((yyval.expr).res, t);
+        if (strcmp((yyvsp[-2].expr).type, "float") == 0 || strcmp((yyvsp[0].expr).type, "float") == 0) strcpy((yyval.expr).type, "float");
+        else strcpy((yyval.expr).type, "integer");
     }
-#line 1854 "syntax.tab.c"
+#line 1860 "syntax.tab.c"
     break;
 
   case 42: /* expression: expression '/' expression  */
-#line 275 "syntax.y"
+#line 281 "syntax.y"
                                 {
         SymNode* divNode = lookupHash((yyvsp[0].expr).res);
         if(strcmp((yyvsp[0].expr).res, "0") == 0 || strcmp((yyvsp[0].expr).res, "0.0") == 0 || (divNode && divNode->hasInit && divNode->initVal == 0.0)) {
             { error_count++; printf("Erreur Semantique, ligne %d, colonne %d, Division par zero\n", line, col); }
         }
         char* t = newTemp(); addQuad("/", (yyvsp[-2].expr).res, (yyvsp[0].expr).res, t);
-        strcpy((yyval.expr).res, t); strcpy((yyval.expr).type, (yyvsp[-2].expr).type);
+        strcpy((yyval.expr).res, t);
+        if (strcmp((yyvsp[-2].expr).type, "float") == 0 || strcmp((yyvsp[0].expr).type, "float") == 0) strcpy((yyval.expr).type, "float");
+        else strcpy((yyval.expr).type, "integer");
     }
-#line 1867 "syntax.tab.c"
+#line 1875 "syntax.tab.c"
     break;
 
   case 43: /* expression: expression OP_EQ expression  */
-#line 283 "syntax.y"
+#line 291 "syntax.y"
                                   {
         char* t = newTemp(); addQuad("==", (yyvsp[-2].expr).res, (yyvsp[0].expr).res, t);
         strcpy((yyval.expr).res, t); strcpy((yyval.expr).type, "bool");
     }
-#line 1876 "syntax.tab.c"
+#line 1884 "syntax.tab.c"
     break;
 
   case 44: /* expression: expression OP_NEQ expression  */
-#line 287 "syntax.y"
+#line 295 "syntax.y"
                                    {
         char* t = newTemp(); addQuad("!=", (yyvsp[-2].expr).res, (yyvsp[0].expr).res, t);
         strcpy((yyval.expr).res, t); strcpy((yyval.expr).type, "bool");
     }
-#line 1885 "syntax.tab.c"
+#line 1893 "syntax.tab.c"
     break;
 
   case 45: /* expression: expression OP_LT expression  */
-#line 291 "syntax.y"
+#line 299 "syntax.y"
                                   {
         char* t = newTemp(); addQuad("<", (yyvsp[-2].expr).res, (yyvsp[0].expr).res, t);
         strcpy((yyval.expr).res, t); strcpy((yyval.expr).type, "bool");
     }
-#line 1894 "syntax.tab.c"
+#line 1902 "syntax.tab.c"
     break;
 
   case 46: /* expression: expression OP_GT expression  */
-#line 295 "syntax.y"
+#line 303 "syntax.y"
                                   {
         char* t = newTemp(); addQuad(">", (yyvsp[-2].expr).res, (yyvsp[0].expr).res, t);
         strcpy((yyval.expr).res, t); strcpy((yyval.expr).type, "bool");
     }
-#line 1903 "syntax.tab.c"
+#line 1911 "syntax.tab.c"
     break;
 
   case 47: /* expression: expression OP_LE expression  */
-#line 299 "syntax.y"
+#line 307 "syntax.y"
                                   {
         char* t = newTemp(); addQuad("<=", (yyvsp[-2].expr).res, (yyvsp[0].expr).res, t);
         strcpy((yyval.expr).res, t); strcpy((yyval.expr).type, "bool");
     }
-#line 1912 "syntax.tab.c"
+#line 1920 "syntax.tab.c"
     break;
 
   case 48: /* expression: expression OP_GE expression  */
-#line 303 "syntax.y"
+#line 311 "syntax.y"
                                   {
         char* t = newTemp(); addQuad(">=", (yyvsp[-2].expr).res, (yyvsp[0].expr).res, t);
         strcpy((yyval.expr).res, t); strcpy((yyval.expr).type, "bool");
     }
-#line 1921 "syntax.tab.c"
+#line 1929 "syntax.tab.c"
     break;
 
   case 49: /* expression: expression OP_AND expression  */
-#line 307 "syntax.y"
+#line 315 "syntax.y"
                                    {
         char* t = newTemp(); addQuad("AND", (yyvsp[-2].expr).res, (yyvsp[0].expr).res, t);
         strcpy((yyval.expr).res, t); strcpy((yyval.expr).type, "bool");
     }
-#line 1930 "syntax.tab.c"
+#line 1938 "syntax.tab.c"
     break;
 
   case 50: /* expression: expression OP_OR expression  */
-#line 311 "syntax.y"
+#line 319 "syntax.y"
                                   {
         char* t = newTemp(); addQuad("OR", (yyvsp[-2].expr).res, (yyvsp[0].expr).res, t);
         strcpy((yyval.expr).res, t); strcpy((yyval.expr).type, "bool");
     }
-#line 1939 "syntax.tab.c"
+#line 1947 "syntax.tab.c"
     break;
 
   case 51: /* expression: OP_NOT '(' expression ')'  */
-#line 315 "syntax.y"
+#line 323 "syntax.y"
                                 {
         char* t = newTemp(); addQuad("NOT", (yyvsp[-1].expr).res, "", t);
         strcpy((yyval.expr).res, t); strcpy((yyval.expr).type, "bool");
     }
-#line 1948 "syntax.tab.c"
-    break;
-
-  case 52: /* expression: '(' expression ')'  */
-#line 319 "syntax.y"
-                         {
-        strcpy((yyval.expr).res, (yyvsp[-1].expr).res); strcpy((yyval.expr).type, (yyvsp[-1].expr).type);
-    }
 #line 1956 "syntax.tab.c"
     break;
 
+  case 52: /* expression: '(' expression ')'  */
+#line 327 "syntax.y"
+                         {
+        strcpy((yyval.expr).res, (yyvsp[-1].expr).res); strcpy((yyval.expr).type, (yyvsp[-1].expr).type);
+    }
+#line 1964 "syntax.tab.c"
+    break;
+
   case 53: /* expression: IDF  */
-#line 322 "syntax.y"
+#line 330 "syntax.y"
           {
         SymNode* node = lookupHash((yyvsp[0].strVal));
         if(!node) {
@@ -1967,11 +1975,11 @@ yyreduce:
         }
         strcpy((yyval.expr).res, (yyvsp[0].strVal));
     }
-#line 1971 "syntax.tab.c"
+#line 1979 "syntax.tab.c"
     break;
 
   case 54: /* expression: IDF '[' expression ']'  */
-#line 332 "syntax.y"
+#line 340 "syntax.y"
                              {
         SymNode* node = lookupHash((yyvsp[-3].strVal));
         if(!node) {
@@ -1996,27 +2004,27 @@ yyreduce:
         addQuad("=", source, "", t);
         strcpy((yyval.expr).res, t);
     }
-#line 2000 "syntax.tab.c"
-    break;
-
-  case 55: /* expression: CST_INT  */
-#line 356 "syntax.y"
-              {
-        sprintf((yyval.expr).res, "%d", (int)(yyvsp[0].fVal)); strcpy((yyval.expr).type, "integer");
-    }
 #line 2008 "syntax.tab.c"
     break;
 
-  case 56: /* expression: CST_FLOAT  */
-#line 359 "syntax.y"
-                {
-        sprintf((yyval.expr).res, "%.2f", (yyvsp[0].fVal)); strcpy((yyval.expr).type, "float");
+  case 55: /* expression: CST_INT  */
+#line 364 "syntax.y"
+              {
+        sprintf((yyval.expr).res, "%d", (int)(yyvsp[0].fVal)); strcpy((yyval.expr).type, "integer");
     }
 #line 2016 "syntax.tab.c"
     break;
 
+  case 56: /* expression: CST_FLOAT  */
+#line 367 "syntax.y"
+                {
+        sprintf((yyval.expr).res, "%.2f", (yyvsp[0].fVal)); strcpy((yyval.expr).type, "float");
+    }
+#line 2024 "syntax.tab.c"
+    break;
 
-#line 2020 "syntax.tab.c"
+
+#line 2028 "syntax.tab.c"
 
       default: break;
     }
@@ -2240,7 +2248,7 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 364 "syntax.y"
+#line 372 "syntax.y"
 
 
 void yyerror(const char *s) {
