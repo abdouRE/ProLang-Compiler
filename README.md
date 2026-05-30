@@ -55,6 +55,8 @@ Replace `opt.txt` with your own input file. The generated assembly is written to
 ├── asm.c        # 8086 code generation
 ├── asm.h
 ├── commands.sh  # build script
+├── docs         # project specification (PDF)
+│   └── Projet M1_compil 25-26.pdf
 ├── lex.l        # lexer rules (Flex)
 ├── main.c
 ├── opt.c        # optimization passes
@@ -66,6 +68,10 @@ Replace `opt.txt` with your own input file. The generated assembly is written to
 ├── symtab.h
 ├── syntax.y     # grammar + semantic actions (Bison)
 ```
+
+## 📄 Project Specification
+
+The original assignment requirements and language specification provided by the professor can be found in the [docs/Projet M1_compil 25-26.pdf](docs/Projet%20M1_compil%2025-26.pdf) file.
 
 ## ✅ Semantic Rules
 
