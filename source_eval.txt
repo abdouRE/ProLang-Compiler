@@ -16,8 +16,8 @@ define somme : integer = 0;
 define moyenne : float = 0.0;
 
 %% tableaux
-define TabInt : [integer; 50];
-define TabFloat : [float; 30];
+define Tabint : [integer; 50];
+define Tabfloat : [float; 30];
 
 %% constantes
 const Pi : float = 3.14159;
@@ -36,8 +36,8 @@ Run:
     a <-- 2.5;
     b <-- (a + Pi) * 2.0;
 
-    TabInt[0] <-- x + y * z;
-    TabFloat[1] <-- (b + 3.5) / 2.0;
+    Tabint[0] <-- x + y * z;
+    Tabfloat[1] <-- (b + 3.5) / 2.0;
  
 
     if ((x > y AND (z < x + y)) OR NON(y == 0)) then:
@@ -46,13 +46,13 @@ Run:
 
         for i in 0 to 10
         {
-            TabInt[i] <-- TabInt[i] + i;
+            Tabint[i] <-- Tabint[i] + i;
             
-            if ((i < 5) AND (TabInt[i] > 10)) then:
+            if ((i < 5) AND (Tabint[i] > 10)) then:
             {
-                TabFloat[i] <-- TabInt[i] * 1.5;
+                Tabfloat[i] <-- Tabint[i] * 1.5;
             } else {
-                TabFloat[i] <-- TabInt[i] / 2.0;
+                Tabfloat[i] <-- Tabint[i] / 2.0;
             } endIf;
         } endfor;
 
@@ -69,7 +69,7 @@ Run:
         {
             y <-- y + 1;
 
-            TabInt[x + 1] <-- (TabInt[0] + TabInt[1]) * (x - y);
+            Tabint[x + 1] <-- (Tabint[0] + Tabint[1]) * (x - y);
 
         } endloop;
 
@@ -77,8 +77,8 @@ Run:
 
     for j in 1 to 20
     {
-        TabFloat[j] <-- (TabFloat[j-1] + TabFloat[j]) / 2.0;
-        moyenne <-- moyenne + TabFloat[j];
+        Tabfloat[j] <-- (Tabfloat[j-1] + Tabfloat[j]) / 2.0;
+        moyenne <-- moyenne + Tabfloat[j];
     } endfor;
 
     moyenne <-- moyenne / 20.0;

@@ -7,6 +7,9 @@ bison -d syntax.y
 flex lex.l
 
 # Compiles everything into an executable named `compiler`
-gcc main.c lex.yy.c syntax.tab.c symtab.c quad.c -o compiler
+gcc main.c lex.yy.c syntax.tab.c symtab.c quad.c opt.c asm.c -o compiler
 
-./compiler error.txt
+#./compiler source_eval.txt./compiler sem_errors.txt
+#./compiler source_eval.txt./compiler source_eval.txt
+./compiler opt.txt
+

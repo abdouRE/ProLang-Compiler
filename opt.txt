@@ -1,0 +1,55 @@
+BeginProject Optimizations;
+
+Setup:
+    define a | b | c | d | e | f | g | h | k | res | tmp | x1 | y1 : integer;
+    define tab : [integer; 10];
+
+Run:
+{
+
+    %% 1. Algebraic simplification (Constant Propagation)
+    a <-- 20;   
+    b <-- a + 0;        %% simplified to b <-- 20
+    c <-- b * 1;        %% simplified to c <-- 20
+
+
+    %% 2. Common subexpression elimination (CSE)
+    d <-- a * 2;        %% first calculation
+    e <-- a * 2;        %% redundant → reuse d
+
+
+    %% 3. Copy propagation
+    f <-- d;            %% copy assignment
+    g <-- f + 5;        %% after propagation: g <-- d + 5  (instead of f + 5)
+
+
+    %% 4. Expression propagation
+    %% Temporary variable tmp used only once, so replace tmp by its expression
+    tmp <-- a + b;     %% a + b = 20 + 20 = 40
+    k <-- tmp * 2;     %% replace tmp by (a + b) → k <-- (a + b) * 2
+
+
+    %% 5. Dead code elimination
+    %% Dead assignment: res is overwritten before any use
+    res <-- 999;        %% this line will be eliminated
+    res <-- 50;         %% previous line is dead, only this survives
+    h <-- 5;            %% this line will be eliminated cuz never used
+
+
+    %% 6. Test copy propagation blocked by modification
+    x1 <-- d;
+    d <-- d + 1;      %% modifies d
+    y1 <-- x1 + 10;   %% x1 should NOT be replaced by d because d changed
+    
+
+    %% Anchors: output used variables so not everything is deleted
+    output("y1= ", y1);
+    output("d= ", d);
+    output("c= ", c);
+    output("e= ", e);
+    output("g= ", g);
+    output("res= ", res);
+    output("k= ", k);
+
+}
+EndProject;

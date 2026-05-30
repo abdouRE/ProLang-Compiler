@@ -17,7 +17,7 @@ lettre_min   [a-z]
 lettre_maj   [A-Z]
 lettre       ({lettre_min}|{lettre_maj})
 chiffre      [0-9]
-idf          {lettre}({lettre}|{chiffre}|_)*
+idf          {lettre}({lettre_min}|{chiffre}|_)*
 cst_entier   {chiffre}+
 cst_float    {chiffre}+\.{chiffre}+
 cst_entier_s \([+-]?{chiffre}+\)

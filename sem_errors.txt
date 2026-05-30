@@ -1,0 +1,47 @@
+BeginProject errors;
+
+
+Setup:
+
+define x : integer;
+define x : integer;              %% double dec
+define z : integer = 1.5;        %% Incompatibilite de type a l'initialisation
+define t : [integer; 0];         %% taille tab invalid
+const c : integer = 3.14;        %% Incompatibilite de type pour la constante
+define o : integer = 40000;      %% Entier hors limites [-32768, 32767]
+
+define i : float;
+const const_mod : integer = 3;     
+define t : [integer; 3];
+
+
+Run:
+{
+
+    non_dec <-- 1;       %% Variable non declaree
+    const_mod <-- 2;     %% constante modifier
+    t <-- 1;             %% Utilisation du tableau sans indice
+    x <-- 2.5;           %% Incompatibilite de type
+    x[0] <-- 1;          %% x n'est pas un tableau
+    t[5] <-- 1;          %% Depassement de la taille du tableau
+    x <-- 5 / 0;         %% div par 0
+
+
+if ( x + x ) then:          %% La condition du if doit etre logique
+    {
+    } endif;
+
+loop while ( x + x )        %% La condition du while doit etre logique
+    {
+    } endloop;
+
+for i in 0 to 3             %% Variable de boucle doit etre entiere
+    {
+    } endfor;
+
+for x in 0.1 to 3.4         %% Les bornes de la boucle for doivent etre entieres
+    {
+    } endfor;
+
+}
+EndProject;

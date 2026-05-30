@@ -1,0 +1,10 @@
+# Generated Lexer/Parser
+lex.yy.c
+syntax.tab.c
+syntax.tab.h
+
+# Compiled Binaries
+compiler
+
+# Output/Artifacts
+output.asm

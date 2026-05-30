@@ -2,6 +2,8 @@
 #include <stdlib.h>
 #include "symtab.h"
 #include "quad.h"
+#include "opt.h"
+#include "asm.h"
 
 extern FILE* yyin;
 extern int yyparse();
@@ -26,6 +28,10 @@ int main(int argc, char** argv) {
         printf("\n=> Analyse syntaxique et semantique terminee avec succes.\n");
         printHash();
         printQuads();
+        optimizeQuads();
+        printf("\n=> Quadruplets apres optimisation:\n");
+        printQuads();
+        generateAssembly();
     } else {
         printf("\n=> Echec de la compilation en raison d'erreurs.\n");
     }

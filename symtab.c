@@ -3,8 +3,6 @@
 #include <string.h>
 #include "symtab.h"
 
-#define TABLE_SIZE 127
-
 SymNode* hashTable[TABLE_SIZE];
 
 void initHash() {

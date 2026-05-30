@@ -3,9 +3,9 @@
 
 typedef struct {
     char op[10];
-    char arg1[20];
-    char arg2[20];
-    char res[30];
+    char arg1[50];
+    char arg2[50];
+    char res[50];
 } Quad;
 
 extern int qc;
