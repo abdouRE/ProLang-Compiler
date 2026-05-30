@@ -48,6 +48,11 @@ Run the compiler on a ProLang source file:
 
 Replace `opt.txt` with your own input file. The generated assembly is written to `output.asm`.
 
+Sample inputs included:
+- `opt.txt` to validate optimization passes
+- `sem_errors.txt` to trigger semantic error reporting
+- `source_eval.txt` as a full example program
+
 ## 📂 Project Structure
 
 ```
@@ -61,9 +66,11 @@ Replace `opt.txt` with your own input file. The generated assembly is written to
 ├── main.c
 ├── opt.c        # optimization passes
 ├── opt.h
-├── opt.txt      # sample input
+├── opt.txt      # optimization test program
 ├── quad.c       # quadruplet IR
 ├── quad.h
+├── sem_errors.txt  # semantic error test cases
+├── source_eval.txt # full language example program
 ├── symtab.c     # symbol table
 ├── symtab.h
 ├── syntax.y     # grammar + semantic actions (Bison)
